@@ -209,6 +209,7 @@ form .btn2:disabled { cursor: wait; opacity: .7; }
 
 @media (max-width: 640px) {
   .container { width: min(100% - 2rem, var(--max-width)); }
+  .copyright { padding-right: 5.5rem; text-align: left; }
   #header { min-height: 0; background-position: 58% center; }
   #header::before { background: linear-gradient(180deg, #0c1017d9, var(--bg)); }
   .header-text { padding-block: clamp(4rem, 10vh, 6rem) 4rem; }

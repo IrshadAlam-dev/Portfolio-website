@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://irshadalam-dev.github.io/Portfolio-website/images/social-preview.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="images/background.png%20(2).jpg" as="image" />
-  <link rel="stylesheet" href="style.css?v=2026-12-04" />
+  <link rel="stylesheet" href="style.css?v=2026-12-07" />
   <link rel="stylesheet" href="css/all.css" />
 </head>
 
@@ -273,7 +273,10 @@
       </label>
 
       <!-- Work List -->
-      <p class="project-count" id="filter-status" role="status" aria-live="polite"></p>
+      <div class="project-results">
+        <p class="project-count" id="filter-status" role="status" aria-live="polite"></p>
+        <button class="clear-filters" id="clear-filters" type="button" hidden>Clear filters</button>
+      </div>
       <p class="project-empty" id="project-empty" hidden>No projects match your search and filters. <button id="reset-projects" type="button">Show all projects</button></p>
       <div class="work-list" id="project-grid">
         <!-- Syllabus SOS -->

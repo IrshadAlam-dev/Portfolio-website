@@ -98,6 +98,7 @@ const searchInput = document.getElementById('project-search');
 const codeOnly = document.getElementById('code-only');
 const emptyState = document.getElementById('project-empty');
 const resetProjects = document.getElementById('reset-projects');
+const clearFilters = document.getElementById('clear-filters');
 let currentFilter = 'all';
 
 function updateWorks() {
@@ -113,6 +114,7 @@ function updateWorks() {
   });
   filterStatus.textContent = `Showing ${count} of ${works.length} project${works.length === 1 ? '' : 's'}.`;
   emptyState.hidden = count !== 0;
+  clearFilters.hidden = !query && !codeOnly.checked && currentFilter === 'all';
 }
 
 filterButtons.forEach((button) => {
@@ -128,7 +130,7 @@ filterButtons.forEach((button) => {
 });
 searchInput.addEventListener('input', updateWorks);
 codeOnly.addEventListener('change', updateWorks);
-resetProjects.addEventListener('click', () => {
+function resetProjectFilters() {
   searchInput.value = '';
   codeOnly.checked = false;
   currentFilter = 'all';
@@ -139,7 +141,9 @@ resetProjects.addEventListener('click', () => {
   });
   updateWorks();
   searchInput.focus();
-});
+}
+resetProjects.addEventListener('click', resetProjectFilters);
+clearFilters.addEventListener('click', resetProjectFilters);
 const projects = {
   syllabus: {
     category: 'AI academic planning tool',

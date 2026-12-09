@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://irshadalam-dev.github.io/Portfolio-website/images/social-preview.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="images/background.png%20(2).jpg" as="image" />
-  <link rel="stylesheet" href="style.css?v=2026-12-07" />
+  <link rel="stylesheet" href="style.css?v=2026-12-09" />
   <link rel="stylesheet" href="css/all.css" />
 </head>
 
@@ -510,12 +510,12 @@
           <h3 class="form-heading">Send a message</h3>
           <p class="form-copy">Tell me a little about what you’re looking to build or discuss.</p>
           <form id="contact-form" action="https://formspree.io/f/moveqkkg" method="POST">
-            <label class="sr-only" for="name">Your name</label>
-            <input type="text" name="Name" id="name" placeholder="Your Name" autocomplete="name" required />
-            <label class="sr-only" for="email">Your email</label>
-            <input type="email" name="email" id="email" placeholder="Your Email" autocomplete="email" required />
-            <label class="sr-only" for="message">Your message</label>
-            <textarea name="Message" rows="6" placeholder="Your Message" id="message" required></textarea>
+            <label for="name">Your name</label>
+            <input type="text" name="Name" id="name" autocomplete="name" required />
+            <label for="email">Your email</label>
+            <input type="email" name="email" id="email" autocomplete="email" required />
+            <label for="message">Your message</label>
+            <textarea name="Message" rows="6" id="message" required></textarea>
             <button id="contact-submit" type="submit" class="btn btn2">Send message</button>
             <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             <a id="form-email-fallback" class="form-email-fallback" href="mailto:irshadalam7779@gmail.com" hidden>Email me directly instead</a>
@@ -531,7 +531,7 @@
     <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
 
-  <script src="script.js?v=2026-11-25"></script>
+  <script src="script.js?v=2026-12-07"></script>
 </body>
 
 </html>

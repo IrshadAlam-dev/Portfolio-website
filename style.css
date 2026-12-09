@@ -183,8 +183,8 @@ main > section:nth-of-type(even) { background: #111720; }
 .form-heading { margin-bottom: .25rem; font-size: 1.22rem; }
 .form-copy { color: var(--muted); }
 #contact-form { padding: 1.3rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+#contact-form label { display: block; margin-bottom: .35rem; color: var(--text); font-size: .88rem; font-weight: 700; }
 form input, form textarea { display: block; width: 100%; margin-bottom: .85rem; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .5rem; background: #0c1017; color: var(--text); }
-form input::placeholder, form textarea::placeholder { color: #aeb8c7; opacity: 1; }
 form textarea { min-height: 9rem; resize: vertical; }
 form .btn2:disabled { cursor: wait; opacity: .7; }
 .form-status { min-height: 1.5rem; margin: .75rem 0 0; color: var(--muted); font-size: .9rem; }

@@ -49,8 +49,10 @@ nav li a:hover, nav li a:focus-visible { color: #fff; text-decoration: underline
 .btn:hover { background: #f14b80; border-color: #f14b80; transform: translateY(-2px); }
 .btn-secondary { background: #ffffff0d; border-color: #a9b5c7; }
 .btn-secondary:hover { background: #ffffff25; border-color: #fff; }
-.availability { display: flex; align-items: baseline; gap: .65rem; max-width: 40rem; margin: 1.5rem 0 0; color: #e3e8f1; font-size: .9rem; }
-.availability span { display: inline-block; flex: none; width: .62rem; height: .62rem; border-radius: 50%; background: #62e6a4; box-shadow: 0 0 0 .22rem #62e6a42a; }
+.availability { display: inline-flex; align-items: center; gap: .65rem; max-width: 40rem; min-height: 2.75rem; margin: 1.5rem 0 0; color: #e3e8f1; font-size: .9rem; text-decoration: none; }
+.availability-dot { display: inline-block; flex: none; width: .62rem; height: .62rem; border-radius: 50%; background: #62e6a4; box-shadow: 0 0 0 .22rem #62e6a42a; }
+.availability strong { color: #ff97b5; white-space: nowrap; text-decoration: underline; text-underline-offset: .2rem; }
+.availability:hover strong { color: #fff; }
 .hero-stack { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
 .hero-stack li { padding: .3rem .7rem; border: 1px solid #ffffff3b; border-radius: 2rem; background: #ffffff12; color: #e9ebf1; font-size: .875rem; font-weight: 600; }
 

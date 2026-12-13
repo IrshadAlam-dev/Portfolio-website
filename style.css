@@ -123,7 +123,11 @@ main > section:nth-of-type(even) { background: #111720; }
 .project-empty button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem .2rem; border: 0; background: none; color: #ff97b5; font-weight: 700; text-decoration: underline; text-underline-offset: .2rem; }
 .project-empty button:hover { color: #fff; }
 .work-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.work { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.work { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); transition: border-color .2s, box-shadow .2s, transform .2s; }
+@media (hover: hover) {
+  .work:hover { border-color: #8b6f86; box-shadow: 0 .75rem 2rem #05080c66; transform: translateY(-3px); }
+}
+.work:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .work-featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 .work-featured .project-art { height: 100%; min-height: 20rem; }
 .work-featured .layer { justify-content: center; padding: clamp(1.5rem, 3vw, 2.5rem); }

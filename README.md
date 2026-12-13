@@ -31,7 +31,7 @@ My portfolio highlights the projects I’ve worked on, the technologies I use, a
 - 🎯 Recruiter-Friendly Project Cards
 - 🔎 Project search, category filters, and a public-code filter
 - ♿ Accessible & Semantic HTML
-- ⚡ Optimized Performance
+- ⚡ Lightweight static site with no build step
 - 🎨 Modern UI with a Consistent Design System
 - 🔍 SEO & Social Media Ready
 
@@ -105,4 +105,4 @@ If you’re a recruiter or collaborator, I’d love to connect.
 
 - 🌐 Portfolio: https://irshadalam-dev.github.io/Portfolio-website/
 - 💼 LinkedIn: www.linkedin.com/in/irshad-alam00
-- 📧 Email: ialam@uab.edu or irshadalam7779@gmail.com
+- 📧 Email: irshadalam7779@gmail.com

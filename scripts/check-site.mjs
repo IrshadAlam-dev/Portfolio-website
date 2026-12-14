@@ -54,12 +54,20 @@ for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   checkReference(match[1], htmlPath);
 }
 
-for (const stylesheet of ['style.css', 'css/all.css']) {
+for (const stylesheet of ['style.css', 'css/icons.css']) {
   const cssPath = resolve(root, stylesheet);
   const css = readFileSync(cssPath, 'utf8');
   for (const match of css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/g)) {
     checkReference((match[1] ?? match[2] ?? match[3]).trim(), cssPath);
   }
+}
+
+const iconCss = readFileSync(resolve(root, 'css/icons.css'), 'utf8');
+const usedIcons = new Set([...html.matchAll(/class="([^"]+)"/g)]
+  .filter((match) => /\b(?:fas|fab|fa-solid)\b/.test(match[1]))
+  .flatMap((match) => match[1].split(/\s+/).filter((name) => name.startsWith('fa-') && name !== 'fa-solid')));
+for (const icon of usedIcons) {
+  if (!iconCss.includes(`.${icon}::before`)) errors.push(`Missing icon rule: ${icon}`);
 }
 
 if (errors.length) {

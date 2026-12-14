@@ -42,7 +42,7 @@ My portfolio highlights the projects I’ve worked on, the technologies I use, a
 - HTML5
 - CSS3
 - JavaScript (ES6+)
-- Font Awesome
+- Font Awesome icons used on this page (see `css/icons.css`)
 - GitHub Pages (Deployment)
 
 ## Preview locally
@@ -61,6 +61,8 @@ Before publishing, check the JavaScript and local links:
 node --check script.js
 node scripts/check-site.mjs
 ```
+
+When adding an icon, add its Font Awesome class and code point to `css/icons.css`. The site check reports any icon used in `index.html` without a matching rule.
 
 ## Deploy
 

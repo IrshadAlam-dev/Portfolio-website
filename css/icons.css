@@ -1,0 +1,58 @@
+/*!
+ * Font Awesome Free 6.0.0 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2022 Fonticons, Inc.
+ * Only the icon rules used by this portfolio are included here.
+ */
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("../webfonts/fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Brands";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../webfonts/fa-brands-400.woff2") format("woff2");
+}
+
+.fas, .fa-solid, .fab {
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.fas, .fa-solid { font-family: "Font Awesome 6 Free"; font-weight: 900; }
+.fab { font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+
+.fa-arrow-down::before { content: "\f063"; }
+.fa-arrow-right::before { content: "\f061"; }
+.fa-arrow-up::before { content: "\f062"; }
+.fa-arrow-up-right-from-square::before { content: "\f08e"; }
+.fa-bars::before { content: "\f0c9"; }
+.fa-book::before { content: "\f02d"; }
+.fa-book-open::before { content: "\f518"; }
+.fa-brain::before { content: "\f5dc"; }
+.fa-code::before { content: "\f121"; }
+.fa-database::before { content: "\f1c0"; }
+.fa-file-pdf::before { content: "\f1c1"; }
+.fa-gavel::before { content: "\f0e3"; }
+.fa-github::before { content: "\f09b"; }
+.fa-graduation-cap::before { content: "\f19d"; }
+.fa-laptop-code::before { content: "\f5fc"; }
+.fa-link::before { content: "\f0c1"; }
+.fa-linkedin::before { content: "\f08c"; }
+.fa-location-dot::before { content: "\f3c5"; }
+.fa-paper-plane::before { content: "\f1d8"; }
+.fa-play-circle::before { content: "\f144"; }
+.fa-shopping-bag::before { content: "\f290"; }
+.fa-terminal::before { content: "\f120"; }
+.fa-theater-masks::before { content: "\f630"; }
+.fa-times::before { content: "\f00d"; }

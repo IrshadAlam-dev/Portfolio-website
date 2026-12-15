@@ -6,7 +6,7 @@
   --text: #f5f6fa;
   --muted: #b9c1cf;
   --accent: #ff5f8f;
-  --accent-strong: #e53770;
+  --accent-strong: #c72158;
   --border: #35404f;
   --max-width: 76rem;
   --radius: 1rem;
@@ -46,7 +46,7 @@ nav li a:hover, nav li a:focus-visible { color: #fff; text-decoration: underline
 .hero-summary { max-width: 39rem; margin-bottom: 0; color: #e2e6ef; font-size: clamp(1rem, 1.5vw, 1.18rem); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3rem; padding: .68rem 1.15rem; border: 1px solid var(--accent-strong); border-radius: .55rem; background: var(--accent-strong); color: #fff; font-size: .94rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; transition: background-color .2s, border-color .2s, transform .2s; }
-.btn:hover { background: #f14b80; border-color: #f14b80; transform: translateY(-2px); }
+.btn:hover { background: #d12d65; border-color: #d12d65; transform: translateY(-2px); }
 .btn-secondary { background: #ffffff0d; border-color: #a9b5c7; }
 .btn-secondary:hover { background: #ffffff25; border-color: #fff; }
 .availability { display: inline-flex; align-items: center; gap: .65rem; max-width: 40rem; min-height: 2.75rem; margin: 1.5rem 0 0; color: #e3e8f1; font-size: .9rem; text-decoration: none; }

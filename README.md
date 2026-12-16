@@ -68,7 +68,7 @@ When adding an icon, add its Font Awesome class and code point to `css/icons.css
 
 Changes pushed to the `main` branch trigger `.github/workflows/static.yml`, which publishes the repository to GitHub Pages. The same workflow can be started manually from the GitHub Actions tab. Verify the deployed site at the live URL above after the workflow succeeds.
 
-The contact form sends messages through Formspree; test it with a real submission only when you are ready to send a message to that service. The résumé can be viewed from the hero or downloaded from Contact.
+The contact form sends messages through Formspree. If sending fails, the visitor can copy their draft and open an email without losing the form text. Test a real submission only when you are ready to send a message to that service. The résumé can be viewed from the hero or downloaded from Contact.
 
 ---
 

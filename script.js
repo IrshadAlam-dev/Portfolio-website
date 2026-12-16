@@ -344,6 +344,7 @@ const contactForm = document.getElementById('contact-form');
 const contactSubmit = document.getElementById('contact-submit');
 const formStatus = document.getElementById('form-status');
 const formEmailFallback = document.getElementById('form-email-fallback');
+const copyMessageDraft = document.getElementById('copy-message-draft');
 contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   contactSubmit.disabled = true;
@@ -351,6 +352,7 @@ contactForm.addEventListener('submit', async (event) => {
   formStatus.textContent = '';
   formStatus.className = 'form-status';
   formEmailFallback.hidden = true;
+  copyMessageDraft.hidden = true;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
   try {
@@ -365,13 +367,25 @@ contactForm.addEventListener('submit', async (event) => {
     formStatus.textContent = 'Thanks — your message has been sent.';
     formStatus.classList.add('is-success');
   } catch {
-    formStatus.textContent = 'Your message was not sent. Your text is still here, and you can reach me by email.';
+    formStatus.textContent = 'Your message was not sent. Copy it, then email me directly.';
     formStatus.classList.add('is-error');
     formEmailFallback.hidden = false;
+    copyMessageDraft.hidden = false;
   } finally {
     clearTimeout(timeout);
     contactSubmit.disabled = false;
     contactSubmit.textContent = 'Send message';
+  }
+});
+
+copyMessageDraft.addEventListener('click', async () => {
+  const fields = new FormData(contactForm);
+  const draft = `Name: ${String(fields.get('Name') || '').trim()}\nEmail: ${String(fields.get('email') || '').trim()}\n\n${String(fields.get('Message') || '').trim()}`;
+  try {
+    await navigator.clipboard.writeText(draft);
+    formStatus.textContent = 'Your message was not sent. Draft copied. Open email and paste it.';
+  } catch {
+    formStatus.textContent = 'Your message was not sent. Copy the text above manually, then open email.';
   }
 });
 

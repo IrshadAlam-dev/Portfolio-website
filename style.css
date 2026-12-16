@@ -196,6 +196,9 @@ form .btn2:disabled { cursor: wait; opacity: .7; }
 .form-status { min-height: 1.5rem; margin: .75rem 0 0; color: var(--muted); font-size: .9rem; }
 .form-status.is-success { color: #80eeb7; }
 .form-status.is-error { color: #ffabc4; }
+.form-fallback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.form-copy-draft { min-height: 2.75rem; padding: .45rem .75rem; border: 1px solid #aeb8c7; border-radius: .45rem; background: transparent; color: #fff; font-size: .9rem; font-weight: 700; }
+.form-copy-draft:hover { border-color: var(--accent); background: #ff5f8f24; }
 .form-email-fallback { display: inline-block; min-height: 2.75rem; padding: .45rem 0; color: #ffabc4; font-size: .9rem; font-weight: 700; text-underline-offset: .2rem; }
 .form-email-fallback:hover { color: #fff; }
 .copyright { padding: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }

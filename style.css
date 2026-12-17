@@ -77,6 +77,8 @@ main > section:nth-of-type(even) { background: #111720; }
 .tab-contents li { margin-bottom: 1rem; color: var(--muted); }
 .tab-contents li span { color: var(--accent); font-weight: 700; }
 .tab-contents b { color: var(--text); }
+.skills-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1.5rem; }
+.skills-list li { margin: 0; padding: .35rem 0 1rem; border-bottom: 1px solid var(--border); }
 
 /* Experience */
 .timeline { max-width: 58rem; margin-top: 2.5rem; border-left: 1px solid var(--border); }
@@ -226,6 +228,7 @@ form .btn2:disabled { cursor: wait; opacity: .7; }
 }
 
 @media (max-width: 640px) {
+  .skills-list { grid-template-columns: 1fr; }
   .container { width: min(100% - 2rem, var(--max-width)); }
   .copyright { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; text-align: left; }
   .footer-top-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; color: #ff97b5; font-size: .88rem; font-weight: 700; text-underline-offset: .2rem; }

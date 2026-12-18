@@ -102,19 +102,19 @@ const clearFilters = document.getElementById('clear-filters');
 let currentFilter = 'all';
 
 function updateWorks() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
+  const searchTerms = searchInput.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   let count = 0;
   works.forEach((work) => {
     const matchesCategory = currentFilter === 'all' || work.dataset.category.split(' ').includes(currentFilter);
     const matchesCode = !codeOnly.checked || work.dataset.visibility === 'public';
-    const matchesSearch = !query || work.dataset.search.includes(query);
+    const matchesSearch = searchTerms.every((term) => work.dataset.search.includes(term));
     const visible = matchesCategory && matchesCode && matchesSearch;
     work.hidden = !visible;
     if (visible) count += 1;
   });
   filterStatus.textContent = `Showing ${count} of ${works.length} project${works.length === 1 ? '' : 's'}.`;
   emptyState.hidden = count !== 0;
-  clearFilters.hidden = !query && !codeOnly.checked && currentFilter === 'all';
+  clearFilters.hidden = searchTerms.length === 0 && !codeOnly.checked && currentFilter === 'all';
 }
 
 filterButtons.forEach((button) => {

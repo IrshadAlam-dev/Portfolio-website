@@ -258,16 +258,22 @@ const modalCodeLink = document.getElementById('modal-code-link');
 const modalNote = document.getElementById('modal-note');
 const copyProjectLink = document.getElementById('copy-project-link');
 const projectLinkStatus = document.getElementById('project-link-status');
+const modalProjectNav = document.getElementById('modal-project-nav');
+const modalProjectPosition = document.getElementById('modal-project-position');
 let previousProjectUrl = null;
 let projectTrigger = null;
 let activeProjectKey = null;
+
+function visibleProjectKeys() {
+  return works.filter((work) => !work.hidden).map((work) => work.querySelector('.case-study-button').dataset.project);
+}
 
 function projectKeyFromUrl() {
   const key = window.location.hash.slice('#project-'.length);
   return window.location.hash.startsWith('#project-') && Object.hasOwn(projects, key) ? key : null;
 }
 
-function showProject(key) {
+function showProject(key, focusClose = true) {
   const project = projects[key];
   if (!project) return;
   activeProjectKey = key;
@@ -285,9 +291,25 @@ function showProject(key) {
   else modalLink.removeAttribute('href');
   if (project.codeLink) modalCodeLink.href = project.codeLink;
   else modalCodeLink.removeAttribute('href');
+  const visibleKeys = visibleProjectKeys();
+  const position = visibleKeys.indexOf(key);
+  modalProjectNav.hidden = position < 0 || visibleKeys.length < 2;
+  modalProjectPosition.textContent = position < 0 ? '' : `${position + 1} of ${visibleKeys.length}`;
   if (!projectModal.open) projectModal.showModal();
-  modalClose.focus();
+  if (focusClose) modalClose.focus();
 }
+
+function navigateProject(direction) {
+  const visibleKeys = visibleProjectKeys();
+  const position = visibleKeys.indexOf(activeProjectKey);
+  if (position < 0 || visibleKeys.length < 2) return;
+  const nextKey = visibleKeys[(position + direction + visibleKeys.length) % visibleKeys.length];
+  window.history.replaceState(null, '', `#project-${nextKey}`);
+  showProject(nextKey, false);
+}
+
+document.getElementById('previous-project').addEventListener('click', () => navigateProject(-1));
+document.getElementById('next-project').addEventListener('click', () => navigateProject(1));
 
 function syncProjectModal() {
   const key = projectKeyFromUrl();

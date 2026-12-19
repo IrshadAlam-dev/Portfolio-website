@@ -172,6 +172,10 @@ main > section:nth-of-type(even) { background: #111720; }
 .modal-content p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
 .modal-note { margin: 0; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .55rem; color: var(--muted); font-size: .9rem; }
 .modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
+.modal-project-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.modal-project-nav button { min-height: 2.75rem; padding: .45rem .65rem; border: 1px solid var(--border); border-radius: .45rem; background: transparent; color: #fff; font-size: .875rem; font-weight: 700; }
+.modal-project-nav button:hover { border-color: var(--accent); background: #ff5f8f24; }
+.modal-project-nav span { color: var(--muted); font-size: .875rem; white-space: nowrap; }
 .modal-share-status { min-height: 1.5rem; margin: .65rem 0 0; color: var(--muted); font-size: .85rem; }
 
 /* Contact */
@@ -257,6 +261,9 @@ form .btn2:disabled { cursor: wait; opacity: .7; }
   .layer { padding: 1.15rem; }
   .work-featured .layer { padding: 1.15rem; }
   .project-links { gap: .4rem; }
+  .modal-project-nav { flex-wrap: wrap; }
+  .modal-project-nav button { padding-inline: .4rem; font-size: .8rem; }
+  .modal-project-nav span { order: -1; flex-basis: 100%; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

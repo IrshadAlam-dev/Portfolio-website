@@ -294,8 +294,11 @@ function showProject(key, focusClose = true) {
   const visibleKeys = visibleProjectKeys();
   const position = visibleKeys.indexOf(key);
   modalProjectNav.hidden = position < 0 || visibleKeys.length < 2;
-  modalProjectPosition.textContent = position < 0 ? '' : `${position + 1} of ${visibleKeys.length}`;
+  const positionText = position < 0 ? '' : `${position + 1} of ${visibleKeys.length}`;
+  modalProjectPosition.textContent = positionText;
+  modalProjectPosition.setAttribute('aria-label', `${positionText}: ${project.title}`);
   if (!projectModal.open) projectModal.showModal();
+  projectModal.scrollTop = 0;
   if (focusClose) modalClose.focus();
 }
 

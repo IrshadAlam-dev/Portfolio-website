@@ -76,9 +76,12 @@ main > section:nth-of-type(even) { background: #111720; }
 .tab-contents ul { margin: 0; padding: 0; list-style: none; }
 .tab-contents li { margin-bottom: 1rem; color: var(--muted); }
 .tab-contents li span { color: var(--accent); font-weight: 700; }
-.tab-contents b { color: var(--text); }
 .skills-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1.5rem; }
 .skills-list li { margin: 0; padding: .35rem 0 1rem; border-bottom: 1px solid var(--border); }
+.about-experience-list li { margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); }
+.about-experience-list h3 { margin: .35rem 0 .2rem; color: var(--text); font-size: 1rem; }
+.about-experience-list p { margin: .65rem 0 0; font-size: .9rem; }
+.about-experience-list .about-experience-place { margin-top: 0; }
 .education-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
 .education-list li { margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); }
 .education-list h3 { margin: .35rem 0 .5rem; color: var(--text); font-size: 1rem; }

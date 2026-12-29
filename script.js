@@ -370,6 +370,27 @@ const contactSubmit = document.getElementById('contact-submit');
 const formStatus = document.getElementById('form-status');
 const formEmailFallback = document.getElementById('form-email-fallback');
 const copyMessageDraft = document.getElementById('copy-message-draft');
+
+function contactEmailDraft() {
+  const fields = new FormData(contactForm);
+  const name = String(fields.get('Name') || '').trim();
+  const email = String(fields.get('email') || '').trim();
+  const message = String(fields.get('Message') || '').trim();
+  return {
+    subject: `Portfolio inquiry from ${name || 'a visitor'}`,
+    body: `Name: ${name}\nEmail: ${email}\n\n${message}`
+  };
+}
+
+function updateEmailFallback() {
+  const draft = contactEmailDraft();
+  formEmailFallback.href = `mailto:irshadalam7779@gmail.com?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
+}
+
+contactForm.addEventListener('input', () => {
+  if (!formEmailFallback.hidden) updateEmailFallback();
+});
+
 contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   contactSubmit.disabled = true;
@@ -392,7 +413,8 @@ contactForm.addEventListener('submit', async (event) => {
     formStatus.textContent = 'Thanks — your message has been sent.';
     formStatus.classList.add('is-success');
   } catch {
-    formStatus.textContent = 'Your message was not sent. Copy it, then email me directly.';
+    updateEmailFallback();
+    formStatus.textContent = 'Your message was not sent. Open it in email or copy your draft.';
     formStatus.classList.add('is-error');
     formEmailFallback.hidden = false;
     copyMessageDraft.hidden = false;
@@ -404,11 +426,10 @@ contactForm.addEventListener('submit', async (event) => {
 });
 
 copyMessageDraft.addEventListener('click', async () => {
-  const fields = new FormData(contactForm);
-  const draft = `Name: ${String(fields.get('Name') || '').trim()}\nEmail: ${String(fields.get('email') || '').trim()}\n\n${String(fields.get('Message') || '').trim()}`;
+  const { body } = contactEmailDraft();
   try {
-    await navigator.clipboard.writeText(draft);
-    formStatus.textContent = 'Your message was not sent. Draft copied. Open email and paste it.';
+    await navigator.clipboard.writeText(body);
+    formStatus.textContent = 'Your message was not sent. Draft copied to clipboard.';
   } catch {
     formStatus.textContent = 'Your message was not sent. Copy the text above manually, then open email.';
   }

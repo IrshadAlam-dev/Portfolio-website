@@ -59,12 +59,14 @@ function syncMenu() {
 
 syncMenu();
 mobileMenu.addEventListener('change', syncMenu);
-menuToggle.addEventListener('click', () => setMenuOpen(true));
+menuToggle.addEventListener('click', () => {
+  const open = !sideMenu.classList.contains('is-open');
+  setMenuOpen(open, !open);
+});
 menuClose.addEventListener('click', () => setMenuOpen(false, true));
 menuBackdrop.addEventListener('click', () => setMenuOpen(false, true));
 sideMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
   setMenuOpen(false);
-  if (!mobileMenu.matches) return;
   const destination = document.getElementById(link.hash.slice(1))?.querySelector('h1, h2');
   if (!destination) return;
   destination.tabIndex = -1;

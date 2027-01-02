@@ -59,6 +59,38 @@ function syncMenu() {
 
 syncMenu();
 mobileMenu.addEventListener('change', syncMenu);
+
+const navigationLinks = [...sideMenu.querySelectorAll('a[href^="#"]')];
+const navigationSections = navigationLinks.map((link) => document.getElementById(link.hash.slice(1)));
+
+function updateCurrentSection() {
+  const readingLine = Math.min(window.innerHeight * 0.25, 160);
+  let currentIndex = 0;
+  navigationSections.forEach((section, index) => {
+    if (section && section.getBoundingClientRect().top <= readingLine) currentIndex = index;
+  });
+  const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  if (atBottom) currentIndex = navigationLinks.length - 1;
+  navigationLinks.forEach((link, index) => {
+    if (index === currentIndex) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+let sectionUpdatePending = false;
+function scheduleSectionUpdate() {
+  if (sectionUpdatePending) return;
+  sectionUpdatePending = true;
+  requestAnimationFrame(() => {
+    updateCurrentSection();
+    sectionUpdatePending = false;
+  });
+}
+window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+window.addEventListener('resize', scheduleSectionUpdate);
+window.addEventListener('load', scheduleSectionUpdate);
+updateCurrentSection();
+
 menuToggle.addEventListener('click', () => {
   const open = !sideMenu.classList.contains('is-open');
   setMenuOpen(open, !open);
